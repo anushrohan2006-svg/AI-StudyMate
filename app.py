@@ -6,7 +6,11 @@ import time
 from datetime import datetime, timedelta
 from email.message import EmailMessage
 
-from dotenv import load_dotenv
+try:
+    from dotenv import load_dotenv
+except ModuleNotFoundError:
+    def load_dotenv(*args, **kwargs):
+        return False
 from google import genai
 
 from database import (
